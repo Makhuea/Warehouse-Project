@@ -1,0 +1,710 @@
+/* ============================================================
+   style.css — Warehouse Rental System
+   ============================================================ */
+
+   * {
+    font-family: 'Prompt', sans-serif;
+}
+
+/* ── LAYOUT ── */
+body {
+    padding-top: 0 !important;
+}
+
+.admin-nav {
+    left: 260px;
+    width: calc(100% - 260px);
+}
+
+.navbar {
+    margin-bottom: 0 !important;
+}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero {
+    height: 100vh;
+    /* background: url('../images/warehousebackground.jpg') center center / cover no-repeat; */
+    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #fff;
+    position: relative;
+    margin-top: 0;
+    padding-top: 0;
+}
+
+.hero-logo {
+    max-width: 150px;
+    margin-bottom: 20px;
+}
+
+/* ============================================================
+   FEATURE SECTION
+   ============================================================ */
+.feature-section {
+    margin-top: -80px;
+    padding-bottom: 80px;
+}
+
+.feature-card {
+    position: relative;
+    background: #f4f4f4;
+    padding: 60px 30px 40px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.1);
+    transition: .3s;
+    height: 100%;
+}
+
+.feature-card.dark {
+    background: #111;
+    color: #fff;
+}
+
+.feature-card:hover {
+    transform: translateY(-10px);
+}
+
+.feature-icon {
+    position: absolute;
+    top: -40px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90px;
+    height: 90px;
+    background: #111;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 6px solid #fff;
+}
+
+.feature-card.dark .feature-icon {
+    background: #fff;
+    color: #000;
+}
+
+.feature-icon i {
+    font-size: 30px;
+    color: #fff;
+}
+
+.feature-card.dark .feature-icon i {
+    color: #000;
+}
+
+/* ============================================================
+   SERVICES
+   ============================================================ */
+.services-wrapper {
+    padding: 80px 0;
+    background: #f4f4f4;
+}
+
+.services-box {
+    background:
+        linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.75)),
+        url('../images/Office floor2_1.jpg') center / cover no-repeat;
+    padding: 120px 40px;
+    color: white;
+    text-align: center;
+}
+
+/* ============================================================
+   WHY CHOOSE US
+   ============================================================ */
+.why-section {
+    padding: 100px 0;
+    background: #f8f8f8;
+}
+
+.why-section h3 {
+    font-size: 48px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.why-section h4 {
+    font-size: 42px;
+    font-weight: 700;
+    color: #b89b6d;
+    margin-top: 10px;
+}
+
+.why-section p {
+    margin-top: 30px;
+    line-height: 1.9;
+    font-size: 16px;
+    color: #444;
+}
+
+.why-image {
+    height: 500px;
+}
+
+.why-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .3s;
+}
+
+/* ============================================================
+   WAREHOUSE STATUS SECTION
+   ============================================================ */
+.warehouse-section {
+    background:
+        linear-gradient(rgba(0,0,0,.75), rgba(0,0,0,.75)),
+        url('../images/warehousebackground.jpg') center / cover no-repeat;
+    padding: 100px 0 150px;
+    color: white;
+    text-align: center;
+}
+
+/* Grid รองรับโกดังจำนวนมาก */
+.wh-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 24px;
+}
+
+/* Toolbar: search + filter */
+.wh-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 28px;
+    align-items: center;
+}
+
+.wh-search-wrap {
+    position: relative;
+    flex: 1;
+    min-width: 200px;
+}
+
+.wh-search-wrap i {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: rgba(255,255,255,.45);
+    font-size: .85rem;
+}
+
+.wh-search {
+    width: 100%;
+    background: rgba(255,255,255,.12);
+    border: 1.5px solid rgba(255,255,255,.25);
+    border-radius: 10px;
+    padding: 9px 16px 9px 38px;
+    color: #fff;
+    font-size: .9rem;
+    outline: none;
+    transition: border .2s;
+    font-family: 'Prompt', sans-serif;
+}
+
+.wh-search::placeholder { color: rgba(255,255,255,.5); }
+.wh-search:focus { border-color: #f4b860; }
+
+.wh-filter-btn {
+    padding: 9px 18px;
+    border-radius: 10px;
+    border: 1.5px solid rgba(255,255,255,.25);
+    background: rgba(255,255,255,.1);
+    color: rgba(255,255,255,.7);
+    font-family: 'Prompt', sans-serif;
+    font-size: .85rem;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.wh-filter-btn:hover,
+.wh-filter-btn.active {
+    background: #f4b860;
+    color: #111;
+    border-color: #f4b860;
+}
+
+/* Result count */
+.wh-count {
+    color: rgba(255,255,255,.5);
+    font-size: .82rem;
+    margin-bottom: 12px;
+}
+
+/* Pagination */
+.wh-pagination {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 36px;
+    flex-wrap: wrap;
+}
+
+.wh-page-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    border: 1.5px solid rgba(255,255,255,.2);
+    background: rgba(255,255,255,.08);
+    color: rgba(255,255,255,.7);
+    font-size: .85rem;
+    cursor: pointer;
+    transition: .15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.wh-page-btn:hover,
+.wh-page-btn.active {
+    background: #f4b860;
+    color: #111;
+    border-color: #f4b860;
+    font-weight: 700;
+}
+
+/* Warehouse Card */
+.warehouse-card {
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0,0,0,.2);
+    transition: .4s;
+    cursor: pointer;
+}
+
+.warehouse-card:hover {
+    transform: translateY(-10px);
+}
+
+.warehouse-card img {
+    height: 200px;
+    object-fit: cover;
+    width: 100%;
+}
+
+/* Hover overlay */
+.warehouse-card .img-wrap { position: relative; }
+
+.warehouse-card .wh-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,.55) 0%, transparent 50%);
+    opacity: 0;
+    transition: .3s;
+    border-radius: 10px;
+}
+
+.warehouse-card:hover .wh-overlay { opacity: 1; }
+
+.warehouse-card-body {
+    padding: 20px;
+    text-align: left;
+}
+
+.warehouse-title {
+    color: #222;
+    font-weight: 600;
+}
+
+.warehouse-size { color: #666; }
+
+.warehouse-price {
+    color: #d4af37;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+/* ── Real-time status badge ── */
+.wh-live-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: .8rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    letter-spacing: .02em;
+}
+.badge-live-ok {
+    background: #dcfce7;
+    color: #15803d;
+    border: 1.5px solid #86efac;
+}
+.badge-live-no {
+    background: #fee2e2;
+    color: #b91c1c;
+    border: 1.5px solid #fca5a5;
+}
+
+/* Dot กระพริบ */
+.wh-live-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+.badge-live-ok .wh-live-dot {
+    background: #16a34a;
+    box-shadow: 0 0 0 0 rgba(22,163,74,.6);
+    animation: livePulse 1.4s ease-in-out infinite;
+}
+.badge-live-no .wh-live-dot {
+    background: #dc2626;
+    animation: none;
+    opacity: .8;
+}
+@keyframes livePulse {
+    0%   { box-shadow: 0 0 0 0   rgba(22,163,74,.6); }
+    70%  { box-shadow: 0 0 0 7px rgba(22,163,74,0);  }
+    100% { box-shadow: 0 0 0 0   rgba(22,163,74,0);  }
+}
+
+/* ============================================================
+   HYBRID SECTION
+   ============================================================ */
+.hybrid-section {
+    position: relative;
+    background: url('../images/warehousebackground.jpg') center / cover no-repeat;
+    padding: 120px 0;
+    overflow: hidden;
+}
+
+.hybrid-overlay {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.65);
+}
+
+.hybrid-title {
+    font-size: 48px;
+    font-weight: 700;
+}
+
+.hybrid-title span { color: #f4b860; }
+
+.hybrid-text {
+    font-size: 35px;
+    font-weight: 400;
+}
+
+.hybrid-card {
+    background: white;
+    padding: 50px;
+    border-radius: 10px;
+    box-shadow: 0 30px 60px rgba(0,0,0,.3);
+    transform: rotate(-2deg);
+    transition: .4s;
+}
+
+.hybrid-card:hover {
+    transform: rotate(0deg) scale(1.02);
+}
+
+.hybrid-list {
+    list-style: none;
+    padding: 0;
+}
+
+.hybrid-list li {
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+    font-size: 16px;
+}
+
+@media(max-width: 768px) {
+    .hybrid-card {
+        transform: none;
+        margin-top: 40px;
+    }
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.footer-section {
+    background: linear-gradient(90deg, #0f0f0f, #1c1c1c);
+    color: #bbb;
+    padding: 90px 0 40px;
+    font-size: 14px;
+}
+
+.footer-logo {
+    color: #f4b860;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.footer-title {
+    color: #fff;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.footer-text { line-height: 1.7; }
+
+.footer-links {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-links li { margin-bottom: 8px; }
+
+.footer-links a,
+.footer-social a {
+    color: #aaa;
+    text-decoration: none;
+    transition: .3s;
+}
+
+.footer-links a:hover,
+.footer-social a:hover { color: #f4b860; }
+
+.footer-social a {
+    display: inline-block;
+    margin-right: 15px;
+}
+
+.footer-map {
+    width: 100%;
+    height: 120px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+.newsletter-form { display: flex; }
+
+.newsletter-form input {
+    flex: 1;
+    padding: 8px;
+    border: none;
+    border-radius: 5px 0 0 5px;
+}
+
+.newsletter-form button {
+    padding: 8px 15px;
+    border: none;
+    background: #f4b860;
+    color: #111;
+    border-radius: 0 5px 5px 0;
+    font-weight: 600;
+}
+
+.footer-divider {
+    border-color: #222;
+    margin: 30px 0;
+}
+
+.footer-bottom {
+    color: #777;
+    font-size: 13px;
+}
+
+.footer-legal a {
+    color: #777;
+    margin-left: 20px;
+    text-decoration: none;
+}
+
+.footer-legal a:hover { color: #f4b860; }
+
+/* Scroll Top */
+#scrollTopBtn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: #f4b860;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: none;
+}
+
+/* ============================================================
+   WAREHOUSE DETAIL PAGE
+   ============================================================ */
+.detail-section { padding: 80px 0; }
+
+.detail-info {
+    background: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 15px 30px rgba(0,0,0,.15);
+}
+
+.detail-info h2 { font-weight: 700; }
+
+.available {
+    background: #28a745;
+    color: white;
+    padding: 5px 15px;
+    border-radius: 20px;
+}
+
+.unavailable {
+    background: #dc3545;
+    color: white;
+    padding: 5px 15px;
+    border-radius: 20px;
+}
+
+.price {
+    font-size: 28px;
+    font-weight: bold;
+    color: #f4b860;
+}
+
+.feature-box-detail {
+    background: #f8f8f8;
+    padding: 15px;
+    text-align: center;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.swiper-slide img {
+    border-radius: 15px;
+    box-shadow: 0 25px 50px rgba(0,0,0,.2);
+}
+
+.similar-card {
+    background: #fff;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 15px 30px rgba(0,0,0,.1);
+    transition: .3s;
+}
+
+.similar-card:hover { transform: translateY(-5px); }
+
+.gallery-card { box-shadow: 0 5px 20px rgba(0,0,0,.1); }
+.gallery-card:hover { transform: translateY(-5px); transition: .3s; }
+
+/* ============================================================
+   LOGIN / REGISTER MODAL
+   ============================================================ */
+.modal-content {
+    border: none;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 25px 60px rgba(0,0,0,.25);
+}
+
+.modal-side-art {
+    background: linear-gradient(145deg, #1a1a2e, #16213e);
+    padding: 40px 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #fff;
+}
+
+.modal-side-art .art-icon {
+    width: 64px;
+    height: 64px;
+    background: rgba(244,184,96,.15);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    color: #f4b860;
+    margin-bottom: 16px;
+}
+
+.modal-side-art h5 {
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-bottom: 6px;
+}
+
+.modal-side-art p {
+    font-size: .8rem;
+    color: rgba(255,255,255,.5);
+    margin: 0;
+}
+
+.modal-form-area { padding: 36px 32px; }
+
+.modal-form-area h5 {
+    font-weight: 700;
+    font-size: 1.15rem;
+    margin-bottom: 6px;
+    color: #1a1a2e;
+}
+
+.modal-form-area .sub {
+    font-size: .82rem;
+    color: #94a3b8;
+    margin-bottom: 24px;
+}
+
+.modal-input-wrap {
+    position: relative;
+    margin-bottom: 14px;
+}
+
+.modal-input-wrap .inp-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #94a3b8;
+    font-size: .85rem;
+}
+
+.modal-input-wrap input {
+    width: 100%;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 10px 14px 10px 36px;
+    font-family: 'Prompt', sans-serif;
+    font-size: .9rem;
+    outline: none;
+    transition: border .2s;
+}
+
+.modal-input-wrap input:focus { border-color: #f4b860; }
+
+.btn-modal-submit {
+    width: 100%;
+    background: #f4b860;
+    color: #1a1a2e;
+    font-family: 'Prompt', sans-serif;
+    font-weight: 700;
+    border: none;
+    border-radius: 10px;
+    padding: 12px;
+    font-size: .95rem;
+    transition: .2s;
+    margin-top: 6px;
+}
+
+.btn-modal-submit:hover { background: #d4952a; }
+
+.modal-switch {
+    text-align: center;
+    margin-top: 16px;
+    font-size: .83rem;
+    color: #64748b;
+}
+
+.modal-switch a {
+    color: #f4b860;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.modal-switch a:hover { text-decoration: underline; }
